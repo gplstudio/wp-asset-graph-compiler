@@ -1,0 +1,13 @@
+{
+  "name": "wp-asset-graph-compiler",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Automated Playwright + CDP JS/CSS coverage compiler that generates safe WordPress/WooCommerce conditional dequeue MU-plugins.",
+  "scripts": {
+    "compile": "node src/compiler.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  },
+  "license": "MIT"
+}
