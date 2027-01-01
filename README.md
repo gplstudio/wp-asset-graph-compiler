@@ -15,3 +15,29 @@ Stop spending 4 hours manually toggling handles in Script Manager on every clien
    Copy `wp-bridge/asset-graph-manifest.php` into `wp-content/mu-plugins/` and add a secret token to `wp-config.php`:
    ```php
    define( 'WP_ASSET_GRAPH_TOKEN', 'replace-with-strong-token' );
+   ```
+
+2. **Install dependencies & Chromium:**
+   ```bash
+   npm install
+   npx playwright install chromium
+   ```
+
+3. **Run the compiler against your staging routes:**
+   ```bash
+   WP_ASSET_GRAPH_TOKEN="replace-with-strong-token" \
+   TARGET_URLS="[https://staging.example.com/,https://staging.example.com/shop/,https://staging.example.com/checkout/](https://staging.example.com/,https://staging.example.com/shop/,https://staging.example.com/checkout/)" \
+   npm run compile
+   ```
+
+4. **Deploy:**
+   Review `dist/coverage-report.json` and drop `dist/gplstudio-auto-dequeue.php` into `wp-content/mu-plugins/`.
+
+## Tested Premium Stack
+Built and benchmarked on modern WordPress + WooCommerce agency stacks:
+- **Themes:** WoodMart, GeneratePress Premium, Blocksy Pro
+- **Builders & Speed:** Elementor Pro, Perfmatters, WP Rocket, LiteSpeed Cache
+- **WooCommerce:** HPOS, Checkout Blocks, CURCY Pro
+
+---
+Maintained by the engineering team at **[GPLStudio.com](https://gplstudio.com)** — unmodified GPL WordPress themes, WooCommerce extensions, and developer guides.
